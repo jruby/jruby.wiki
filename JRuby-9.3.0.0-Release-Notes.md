@@ -12,6 +12,10 @@ With such a long development cycle, there are bound to be "dot zero" bugs and co
 
 Thanks to @byteit101, @ahorek, and ZZZ for their contributions!
 
+This page may be updated after release to include additional information and links to new or updated documentation:
+
+* https://github.com/jruby/jruby/wiki/JRuby-9.3.0.0-Release-Notes
+
 Compatibility
 --------------
 
