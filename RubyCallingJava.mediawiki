@@ -28,3 +28,9 @@ Exactness is calculated based on how many of the target callable's parameter typ
 ==Forcibly Casting Values==
 
 ==Troubleshooting==
+
+==Concrete Extensions: Initialization==
+
+Sometimes, such as with JavaFX, calling Java requires passing a constructable Java sub-class along. If you are attempting to pass a subclass of a java class, concrete extension is the path to look into.
+
+This path was significantly revamped to use the same reification process as normal Ruby classes in 9.3, via https://github.com/jruby/jruby/pull/6422 . See the particular comment https://github.com/jruby/jruby/pull/6422#issuecomment-748414730 for a near-final version of how initialization happens. Notably, when Java calls class.newInstance(...), the reified java proxy is called first, which calls (by default, configurable with JavaClassConfig) initialize in a split-super style way. This runs ruby `initialize` code up until the `super`, at which point the ruby method state is saved, and control is passed back down to the proxy constructor, which calls super, then resumes execution of super.
