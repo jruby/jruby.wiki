@@ -263,6 +263,24 @@ Normally, `jrubyc --java(c)` will include the complete source of your script in 
    def bar(a,b)
      puts a + b
    end
+   # using annotations
+   java_signature '@java.lang.Deprecated void baz(int, int)'
+   def baz(a,b)
+     puts a + b
+   end
+ end
+```
+
+== java_field ==
+: 
+
+```ruby
+ require 'java'
+
+ class Foo
+   java_field 'java.lang.String foo'
+   # using annotations
+   java_field '@javafx.fxml.FXML int myField'
  end
 ```
 
@@ -278,7 +296,8 @@ Normally, `jrubyc --java(c)` will include the complete source of your script in 
 ```
 
 == java_annotation ==
-: adds Java annotations to a JRuby class or method.
+: '''(deprecated for methods and fields as of 9.3)''' Use java_signature or java_field in new code when dealing with methods and fields, respectively
+: Adds Java annotations to a JRuby class or method. 
 
 ```ruby
  require 'java'
@@ -289,8 +308,9 @@ java_import 'javax.ws.rs.Produces'
 java_package 'com.headius.demo.jersey'
 java_annotation 'Path("/helloworld")'
 class HelloWorld
-  java_annotation 'GET'
-  java_annotation 'Produces("text/plain")'
+  # DEPRECATED: java_annotation 'GET'
+  # DEPRECATED: java_annotation 'Produces("text/plain")'
+  java_signature '@GET @Produces("text/plain") void cliched_message()'
   def cliched_message
     "Hello World"
   end
