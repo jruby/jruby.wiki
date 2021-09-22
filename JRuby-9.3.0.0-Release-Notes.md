@@ -10,11 +10,9 @@ JRuby 9.3.x is compatible with Ruby 2.6.x and stays in sync with C Ruby. As alwa
 
 With such a long development cycle, there are bound to be "dot zero" bugs and compatibility gaps, so we plan to release incremental fixes for JRuby 9.3 rapidly. We encourage users to file issues for any problems they encounter.
 
-Thanks to @byteit101, @ahorek, and ZZZ for their contributions!
+Thank you to our excellent community of users for their many contributions! JRuby would not be successful without your help: @ahorek, @byteit101, @chrisseaton, @deivid-rodriguez, @edipofederle, @JasonLunn, @joshbressers, @k77ch7, @MariuszCwikla, @marshalium, @MikaelUrankar, @mkristian, @nomadium, @olleolleolle, @pirj, @ProfessorEugene, @pzygielo, @T45K, @thbar
 
-This page may be updated after release to include additional information and links to new or updated documentation:
-
-* https://github.com/jruby/jruby/wiki/JRuby-9.3.0.0-Release-Notes
+These notes may be updated on the JRuby Wiki to include additional information and links to new or updated documentation: [JRuby 9.3.0.0 Release Notes](https://github.com/jruby/jruby/wiki/JRuby-9.3.0.0-Release-Notes)
 
 Compatibility
 --------------
