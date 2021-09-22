@@ -1,4 +1,4 @@
-JRuby 9.3 Release Notes
+JRuby 9.3.0.0 Release Notes
 ===================
 
 The JRuby community is pleased to announce the release of JRuby 9.3.0.0
@@ -8,7 +8,7 @@ The JRuby community is pleased to announce the release of JRuby 9.3.0.0
 
 JRuby 9.3.x is compatible with Ruby 2.6.x and stays in sync with C Ruby. As always there is a mix of miscellaneous fixes so be sure to read the issue list below.
 
-With such a long development cycle, there are bound to be "dot zero" bugs and compatibility gaps, so we plan to release incremental fixes for JRuby 9.3 rapidly. We encourage users to file issues for any problems they encounter.
+With such a long development cycle, there are bound to be "dot zero" bugs and compatibility gaps, so we plan to release incremental fixes for JRuby 9.3 rapidly. We encourage users to file issues for any problems they encounter and join us in our [Matrix chat room](https://matrix.to/#/#jruby:matrix.org)
 
 Thank you to our excellent community of users for their many contributions! JRuby would not be successful without your help: @ahorek, @byteit101, @chrisseaton, @deivid-rodriguez, @edipofederle, @JasonLunn, @joshbressers, @k77ch7, @MariuszCwikla, @marshalium, @MikaelUrankar, @mkristian, @nomadium, @olleolleolle, @pirj, @ProfessorEugene, @pzygielo, @T45K, @thbar
 
