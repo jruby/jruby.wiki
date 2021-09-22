@@ -202,3 +202,23 @@ report.dataRecords = java.util.ArrayList.new
 report.dataRecords.add(5)
 puts report.dataRecords.size
 ```
+
+Annotations
+-----------
+
+If you are using a Java library that requires annotations to be present (eg. JAX-RS or JavaFX), you can declare them as part of the field or method signatures. For example:
+
+```ruby
+require 'jruby/core_ext'
+
+class Report
+  java_field "@java.lang.Deprecated java.util.ArrayList dataRecords"
+  java_signature '@javax.ws.rs.GET() java.lang.String bar()'
+  def bar()
+    "hello?"
+  end
+  become_java!
+end
+```
+Annotation support was normalized across Java Objects, Ruby Objects, and jrubyc as part of the 9.3 JI reification rework.
+See [JRuby Reference](https://github.com/jruby/jruby/wiki/JRuby-Reference) for more information.
