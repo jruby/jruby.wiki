@@ -3,8 +3,8 @@ JRuby 9.3.0.0 Release Notes
 
 The JRuby community is pleased to announce the release of JRuby 9.3.0.0
 
-* Homepage: http://www.jruby.org/
-* Download: http://www.jruby.org/download
+* Homepage: https://www.jruby.org/
+* Download: https://www.jruby.org/download
 
 JRuby 9.3.x is compatible with Ruby 2.6.x and stays in sync with C Ruby. As always there is a mix of miscellaneous fixes so be sure to read the issue list below.
 
