@@ -853,7 +853,7 @@ end
 ```
 **Note**: This [feature](http://jewelruby.kares.org/an-obvious-java-dispatch) is available since JRuby **1.7.22** and **9.0.1.0**.
 
-Block Implementaiton of Java Interfaces
+Block Implementation of Java Interfaces
 ---------------------------------------
 
 A final way to implement Java interfaces is via the `::impl` method on the interface module. For example:
