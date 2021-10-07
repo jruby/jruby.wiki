@@ -26,7 +26,7 @@ Here is the complete `pom.rb` which as you see is just ruby (we generate the `po
 project 'jruby-ext' do
 
   model_version '4.0.0'
-  id 'com.purbon:jruby-ext:2.3.0'
+  id 'com.purbon:jruby-ext:1.3.0'
   packaging 'jar'
   
   description 'example JRuby extension'
