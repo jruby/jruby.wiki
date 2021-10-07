@@ -15,7 +15,7 @@ polyglot-ruby rather than a `pom.xml` for regular maven). Before you do this you
   <extension>
     <groupId>io.takari.polyglot</groupId>
     <artifactId>polyglot-ruby</artifactId>
-    <version>0.4.4</version>
+    <version>0.4.6</version>
   </extension>
 </extensions>
 ```
@@ -46,15 +46,15 @@ project 'jruby-ext' do
   )
   
   properties(
-    'maven.compiler.source' => '1.7',
-    'maven.compiler.target' => '1.7',
+    'maven.compiler.source' => '1.8',
+    'maven.compiler.target' => '1.8',
     'source.directory' => 'src/main/java', # poxy Eclipse folders
     'project.build.sourceEncoding' => 'utf-8',
     'polyglot.dump.pom' => 'pom.xml',
     'jruby.api' => 'http://jruby.org/apidocs/',
   )
-
-  jar 'org.jruby:jruby:9.2.9.0'
+  ## NB: Since jruby-9.3.0.0 jruby-base is favored (over jruby) avoids unnecessary dependency conflicts
+  jar 'org.jruby:jruby-base:9.3.0.0'
   
   plugin_management do
     plugin :resources, '2.6'
