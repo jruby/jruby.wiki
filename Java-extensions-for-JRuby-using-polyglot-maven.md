@@ -93,7 +93,7 @@ To generate the javadoc:
 mvn javadoc:javadoc
 ```
 
-The beauty of the maven build system is that it readily manages other jar dependencies, especially if they are available from maven central. See for example [JRubyArt][] that depends on `video` jars as well as jruby. Until we fill out our [documentation][] you may be interested in this guides by [James Coglan][] to building jruby-extensions (A real world example that creates an alternative to a gem with MRI `C` extension).
+The beauty of the maven build system is that it readily manages other jar dependencies, especially if they are available from maven central. See for example [JRubyArt][] that depends on `video` jars as well as jruby. Until we fill out our [documentation][] you may be interested in this guide by [James Coglan][] to building jruby-extensions (A real world example that creates an alternative to a gem with MRI `C` extension).
 
 [polyglot maven]:https://github.com/takari/polyglot-maven
 [here]:https://maven.apache.org/download.cgi
