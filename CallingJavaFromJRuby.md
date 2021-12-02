@@ -757,7 +757,8 @@ Note that these additions will only be visible on the JRuby side.
 Subclassing a Java class
 ------------------------
 
-You can subclass (i.e. extend) a Java class and then use the JRuby class whenever Java expects the superclass.
+You can subclass (i.e. extend) a Java class and then use the JRuby class whenever Java expects the superclass. As of JRuby 9.3, these classes are full java classes, which introduces some restrictions:
+* `super()` is a split-point in the constructor (`initialize`, or whichever method is configured with `configure_java_class ctor_name: :my_java_init`). As such, only one `super` call is allowed.
 
 Creating anonymous classes
 --------------------------
