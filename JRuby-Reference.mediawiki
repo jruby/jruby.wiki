@@ -174,6 +174,15 @@ JRuby classes can implement more than one Java interface. Use ''include'' to imp
   end
 ```
 
+To have a generated Java class (via `jrubyc --java(c)`) implement an interface, use `java_implements` instead
+
+```ruby
+  class SomeJRubyObject
+    java_implements 'java.lang.Runnable'
+    java_implements 'java.lang.Comparable'
+  end
+```
+
 When calling a method that expects an interface, JRuby checks if a block is passed and automatically converts the block to an object implementing the interface.
 
 == Exceptions ==
