@@ -597,43 +597,39 @@ Java primitive classes can be found in the Java module. For example, `Java::byte
 
 <table>
 	<tr>
-		<th>Ruby Code</th>
+		<th>Primitive type</th>
 		<th>Java Class</th>
 	</tr>
 	<tr>
-		<td>Java::JavaClass.for_name("byte")</td>
-		<td>Java::byte.java_class</td>
-	</tr>
-	<tr>
-		<td>Java::JavaClass.for_name("boolean")</td>
+		<td>boolean</td>
 		<td>Java::boolean.java_class</td>
 	</tr>
 	<tr>
-		<td>Java::JavaClass.for_name("byte")</td>
+		<td>byte</td>
 		<td>Java::byte.java_class</td>
 	</tr>
 	<tr>
-		<td>Java::JavaClass.for_name("short")</td>
+		<td>short</td>
 		<td>Java::short.java_class</td>
 	</tr>
 	<tr>
-		<td>Java::JavaClass.for_name("char")</td>
+		<td>char</td>
 		<td>Java::char.java_class</td>
 	</tr>
 	<tr>
-		<td>Java::JavaClass.for_name("int")</td>
+		<td>int</td>
 		<td>Java::int.java_class</td>
 	</tr>
 	<tr>
-		<td>Java::JavaClass.for_name("long")</td>
+		<td>long</td>
 		<td>Java::long.java_class</td>
 	</tr>
 	<tr>
-		<td>Java::JavaClass.for_name("float")</td>
+		<td>float</td>
 		<td>Java::float.java_class</td>
 	</tr>
 	<tr>
-		<td>Java::JavaClass.for_name("double")</td>
+		<td>double</td>
 		<td>Java::double.java_class</td>
 	</tr>
 </table>
