@@ -406,11 +406,27 @@ Additional Java Method Access
 JRuby defines a number of additional methods for Java objects.
 
 * `java_class` returns the Java class of an object.
-* `java_kind_of?` works like the `instanceof` operator.
 * `java_object` returns the underlying Java object. This is useful for reflection.
 * `java_send` overrides JRuby's dispatch rules and forces the execution of a named Java method on a Java object. This is useful for Java methods, such as `initialize`, with names that conflict with built-in Ruby methods (more on `java_send` below).
 * `java_method` retrieves a bound or unbound handle for a Java method to avoid the reflection inherent in `java_send`  (more on `java_method` below).
 * `java_alias` aliases a specific method name and signature to a new Ruby method name
+
+Determining whether a Java object is an instance of a class
+-----------------------------------------------------------
+
+The Ruby `kind_of?` / `is_a?` and `instance_of?` methods also work for Java objects:
+
+```ruby
+ list = java.util.ArrayList.new
+ puts list.kind_of?(java.util.ArrayList)  # true (direct instance)
+ puts list.kind_of?(java.lang.Object)     # true (instance of a subclass)
+ puts list.kind_of?(java.util.List)       # true (instance of an implementing class)
+ puts list.instance_of?(java.util.ArrayList)  # true
+ puts list.instance_of?(java.lang.Object)     # false! (not a direct instance) 
+ puts list.instance_of?(java.util.List)       # false! (not a direct instance)
+```
+
+JRuby also used to define a `java_kind_of?` method for Java objects, but this was officially deprecated in JRuby 9.2.19 and [removed in JRuby 9.3](https://github.com/jruby/jruby/issues/6862). The standard `.kind_of?` method should be used instead.
 
 Calling masked or unreachable Java methods with `java_send`
 -----------------------------------------------------------
