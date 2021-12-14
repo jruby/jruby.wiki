@@ -1,5 +1,5 @@
 Warbler
 =======
 
-This page has been moved to the [Kenai Warbler project's wiki](http://kenai.com/projects/warbler/pages/Home).
+This page has been moved to the [Warbler project's README](https://github.com/jruby/warbler/blob/master/README.rdoc).
 
