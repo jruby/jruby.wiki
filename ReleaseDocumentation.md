@@ -13,7 +13,7 @@ JRuby release preparation
     * email good env testers (Ben, Terrence)
 * update VERSION
 * mvn
-* commit and `tag -a` with release notes 
+* commit updated pom files with release version
 * cd .. && rm -rf release && git clone jruby release && cd release
 * mvn clean deploy -Psonatype-oss-release -Prelease
 * jrake post_process_artifacts (puts s3 stuff in release subdir)
@@ -22,13 +22,26 @@ JRuby release preparation
 * close and release snapshot repo on sonatype (https://oss.sonatype.org - snapshot repos)
 * (broken currently) `jruby -S applet:dist`
     * upload resulting jruby-complete-signedjar to http://jruby.org.s3.amazonaws.com/tryjruby/jruby-complete-signed.jar
-* `git push origin 9.2.18.0` to propagate tag once release artifacts are out
+* `git tag 9.3.3.0`
+* `git push origin 9.3.3.0` to propagate tag once release artifacts are out
 * Add news item to www.jruby.org page 
     * edit _config.yml
     * edit downloads.html
+    * add files/downloads/9.3.3.0/index.html
+    * edit files/downloads/index.html to add new release
     * add _posts/2013-12-06-jruby-1-7-9.markdown
     * JRUBY_VERSION=1.7.9 rake issues to get issues list
     * ```rake server``` and check all links 
+* push website
+* add release to github
+  * use markdown from website
+  * attach binaries
+    * jruby-bin-9.3.2.0.tar.gz
+    * jruby-bin-9.3.2.0.zip
+    * jruby-src-9.3.2.0.tar.gz
+    * jruby-src-9.3.2.0.zip
+    * jruby_windows_9_3_2_0.exe
+    * jruby_windows_x64_9_3_2_0.exe
 
 * Send emails to ruby-talk@ruby-lang.org, jruby@ruby-lang.org
 * tweet, facebook, linkedin, reddit
