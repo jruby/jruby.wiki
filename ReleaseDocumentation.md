@@ -13,7 +13,8 @@ JRuby release preparation
     * email good env testers (Ben, Terrence)
 * update VERSION
 * mvn
-* commit updated pom files with release version
+* `git add VERSION core/pom.xml lib/pom.xml  pom.xml shaded/pom.xml`
+* `get commit -m "Version {number} updated for release"`
 * cd .. && rm -rf release && git clone jruby release && cd release
 * mvn clean deploy -Psonatype-oss-release -Prelease
 * jrake post_process_artifacts (puts s3 stuff in release subdir)
