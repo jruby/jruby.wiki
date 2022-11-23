@@ -55,7 +55,7 @@ JRuby release preparation
       * Update config/db, config/known_strings, config/md5 and config/sha512
       * Push PR and add entry to CHANGELOG
    * Send PR to https://github.com/sstephenson/ruby-build with PR like: https://github.com/olleolleolle/ruby-build/commit/3b14690ddec4f90cbc264c54af16d617f845c94a
-      * Run `script/update_jruby <version>` share and submit PR
+      * Run `script/update_jruby <version> share` and submit PR
    * Send PR to https://github.com/postmodern/ruby-versions with file checksums and version numbers as detailed here: https://github.com/postmodern/ruby-versions/blob/master/CONTRIBUTING.md
       * Run `update.sh jruby <version>` and submit PR
    * Update official Docker images
