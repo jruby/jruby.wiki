@@ -1,6 +1,8 @@
-This page documents deprecations.  For past deprecations you can see what has changed (note: now all changes are listed) and for current deprecations you can know:
+We strive to keep JRuby as backward-compatible as possible, but deprecations are inevitable. Our policy is similar to other projects:
 
- 1. when it will go away
- 2. how to change it to a preferred alternative
+* At least one major release with a deprecation in place, providing a migration path to eliminate the warning and move to a non-deprecated alternative.
+* Removal of deprecated behavior only have a sufficient amount of time has passed, like one major version with deprecated legacy behavior.
 
-We also will make notes here of current users of the deprecated as part of an outreach.  Anyone aware of any uses of a deprecation can update this page so we can be more proactive.
+We use the `deprecated` label in our issue tracker to mark all issues related to deprecation (both adding the deprecation and eventually changing or removing the feature):
+
+[Deprecation-related issues and pull requests](https://github.com/jruby/jruby/issues?q=label%3Adeprecation+)
