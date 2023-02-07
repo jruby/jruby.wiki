@@ -52,7 +52,7 @@ JRuby release preparation
 * Send out to all known packagers [[JRubyDistributions]]
    * Change URLs to have SHA256 after file url#SHA256
    * Send PR to https://github.com/rvm/rvm with PR like: https://github.com/rvm/rvm/pull/5145
-      * Update config/db, config/known_strings, config/md5 and config/sha512
+      * Update config/db, config/known, config/known_strings, config/md5 and config/sha512
       * Push PR and add entry to CHANGELOG
    * Send PR to https://github.com/sstephenson/ruby-build with PR like: https://github.com/olleolleolle/ruby-build/commit/3b14690ddec4f90cbc264c54af16d617f845c94a
       * Run `script/update_jruby <version> share` and submit PR
