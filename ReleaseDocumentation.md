@@ -15,9 +15,9 @@ JRuby release preparation
 * mvn
 * `git add VERSION core/pom.xml lib/pom.xml  pom.xml shaded/pom.xml`
 * `get commit -m "Version {number} updated for release"`
-* cd .. && rm -rf release && git clone jruby release && cd release
-* mvn clean deploy -Psonatype-oss-release -Prelease
-* jrake post_process_artifacts (puts s3 stuff in release subdir)
+* `cd .. && rm -rf release && git clone jruby release && cd release`
+* `mvn clean deploy -Psonatype-oss-release -Prelease`
+* `jrake post_process_artifacts` (puts s3 stuff in release subdir)
 * push to s3
 * gem push jruby-jar-1.7.9.gem
 * close and release snapshot repo on sonatype (https://oss.sonatype.org - snapshot repos)
