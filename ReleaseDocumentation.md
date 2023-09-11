@@ -49,7 +49,7 @@ JRuby release preparation
     * jruby_windows_x64_9_3_2_0.exe
 
 * Send emails to ruby-talk@ruby-lang.org, jruby@ruby-lang.org
-* tweet, facebook, linkedin, reddit
+* tweet, toot, facebook, linkedin, reddit
 * close milestone on GH and open new milestone for next release
 * /msg chanserv OP #jruby <nick>
 * /msg chanserv TOPIC #jruby Get 9.1.18.0! http://jruby.org/ | http://wiki.jruby.org | http://logs.jruby.org/jruby/ | http://bugs.jruby.org | Paste at http://gist.github.com
