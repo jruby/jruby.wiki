@@ -52,8 +52,10 @@ JRuby release preparation
 * Send emails to ruby-talk@ruby-lang.org, jruby@ruby-lang.org
 * tweet, toot, facebook, linkedin, reddit
 * close milestone on GH and open new milestone for next release
-* /msg chanserv OP #jruby <nick>
-* /msg chanserv TOPIC #jruby Get 9.1.18.0! http://jruby.org/ | http://wiki.jruby.org | http://logs.jruby.org/jruby/ | http://bugs.jruby.org | Paste at http://gist.github.com
+* If latest highest support level release (new point releases of older JRubys should not cause these to update):
+  * /msg chanserv OP #jruby <nick>
+  * /msg chanserv TOPIC #jruby Get 9.1.18.0! http://jruby.org/ | http://wiki.jruby.org | http://logs.jruby.org/jruby/ | http://bugs.jruby.org | Paste at http://gist.github.com
+  * Update room info for https://app.element.io/#/room/#jruby:matrix.org
 * Send out to all known packagers [[JRubyDistributions]]
    * Change URLs to have SHA256 after file url#SHA256
    * Send PR to https://github.com/rvm/rvm with PR like: https://github.com/rvm/rvm/pull/5145
