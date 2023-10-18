@@ -58,6 +58,7 @@ JRuby release preparation
   * Update room info for https://app.element.io/#/room/#jruby:matrix.org
 * Send out to all known packagers [[JRubyDistributions]]
    * Change URLs to have SHA256 after file url#SHA256
+* Update all Ruby installers and Docker
    * Send PR to https://github.com/rvm/rvm with PR like: https://github.com/rvm/rvm/pull/5145
       * Update config/db, config/known, config/known_strings, config/md5 and config/sha512
       * Push PR and add entry to CHANGELOG
