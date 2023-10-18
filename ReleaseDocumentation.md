@@ -11,15 +11,16 @@ JRuby release preparation
     * Verify windows installers
     * Does jruby-complete work with rubygems (especially on windows)
     * email good env testers (Ben, Terrence)
-* `export JRUBY_VERSION=9.4.3.0`
-* `echo $JRUBY_VERSION > VERSION`
-* `mvn`
-* `git add VERSION core/pom.xml lib/pom.xml  pom.xml shaded/pom.xml`
-* `git commit -m "Version $JRUBY_VERSION updated for release"`
-* `cd .. && rm -rf release && git clone jruby release && cd release`
-* `mvn clean deploy -Psonatype-oss-release -Prelease`
-* `jrake post_process_artifacts` (puts s3 stuff in release subdir)
-* push to s3
+* run tool/release.sh to do the following steps:
+  * `export JRUBY_VERSION=9.4.3.0`
+  * `echo $JRUBY_VERSION > VERSION`
+  * `mvn`
+  * `git add VERSION core/pom.xml lib/pom.xml  pom.xml shaded/pom.xml`
+  * `git commit -m "Version $JRUBY_VERSION updated for release"`
+  * `cd .. && rm -rf release && git clone jruby release && cd release`
+  * `mvn clean deploy -Psonatype-oss-release -Prelease`
+  * `jrake post_process_artifacts` (puts s3 stuff in release subdir)
+  * push to s3
 * gem push jruby-jar-1.7.9.gem
 * close and release snapshot repo on sonatype (https://oss.sonatype.org - snapshot repos)
 * (broken currently) `jruby -S applet:dist`
