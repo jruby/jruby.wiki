@@ -12,7 +12,7 @@ JRuby release preparation
     * Does jruby-complete work with rubygems (especially on windows)
     * email good env testers (Ben, Terrence)
 * export JRUBY_VERSION=9.4.3.0
-* update VERSION
+* echo $JRUBY_VERSION > VERSION
 * mvn
 * `git add VERSION core/pom.xml lib/pom.xml  pom.xml shaded/pom.xml`
 * `git commit -m "Version $JRUBY_VERSION updated for release"`
