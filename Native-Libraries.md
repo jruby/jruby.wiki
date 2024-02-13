@@ -14,6 +14,11 @@ If errors indicate that our own FFI library (`libjffi` or `jffi.dll`) cannot loa
 
 If a library you are trying to load with Ruby FFI does not load, or if a library other than libjffi can't load, you may need to configure the equivalent of `LD_LIBRARY_PATH` on your platform, keeping in mind that some OSes may have different paths for 32 versus 64-bit code.
 
+Could not load FFI Provider
+===========================
+
+This message may indicate that you are unable to load the native libjffi library, as described above, or it may mean we do not ship a binary for your platform. If it is the latter case, you can build and contribute a binary of jffi. See https://github.com/jnr/jffi/blob/master/README.md#building.
+
 Other Links
 ===========
 
