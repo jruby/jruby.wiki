@@ -21,7 +21,7 @@ JRuby release preparation
   * `mvn clean deploy -Psonatype-oss-release -Prelease`
   * `jrake post_process_artifacts` (puts s3 stuff in release subdir)
   * push to s3
-  * `gem push "jruby-jar-${JRUBY_VERSION}.gem"`
+  * `gem push "jruby-jars-${JRUBY_VERSION}.gem"`
 * close and release snapshot repo on sonatype (https://oss.sonatype.org - snapshot repos)
 * (broken currently) `jruby -S applet:dist`
     * upload resulting jruby-complete-signedjar to http://jruby.org.s3.amazonaws.com/tryjruby/jruby-complete-signed.jar
