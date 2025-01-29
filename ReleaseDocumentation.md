@@ -1,12 +1,12 @@
 JRuby release preparation
 =========================
 
-* Pre-prep
+* A. Pre-prep
   * Make sure a release has no blockers (tests in later steps are good at shagging issues out)
   * Make sure there are no untargetted closed issues or PRs
   * Move remaining open issues for the current issues to future release milestones
-* `export JRUBY_VERSION=9.4.3.0`
-* run tool/release.sh to do the following steps:
+* B. specify version for release: `export JRUBY_VERSION=9.4.12.0`
+* C. Runy tool/release.sh to push bits (same as the following steps):
   <details><summary>what script does</summary>
   * `echo $JRUBY_VERSION > VERSION`
   * `mvn`
@@ -16,53 +16,59 @@ JRuby release preparation
   * `mvn clean deploy -Psonatype-oss-release -Prelease`
   * `jrake post_process_artifacts` (puts s3 stuff in release subdir)
   * push to s3
-</details>
-* Sanity tests (can be done after mvn deploy step but you might be forcing some tags if not ready)
-    * Simple rails app with migration(s)
-    * unpack bin dist and make sure it works
-       * look for unwanted files
-       * look for it being too big
-    * unpack src dist and compile it
-    * Verify windows installers
-    * Does jruby-complete work with rubygems (especially on windows)
-* `gem push "jruby-jars-${JRUBY_VERSION}.gem"`
-* close and release snapshot repo on sonatype (https://oss.sonatype.org - snapshot repos)
-* (broken currently) `jruby -S applet:dist`
-    * upload resulting jruby-complete-signedjar to http://jruby.org.s3.amazonaws.com/tryjruby/jruby-complete-signed.jar
-* `git tag $JRUBY_VERSION`
-* `git push origin $JRUBY_VERSION` to propagate tag once release artifacts are out
-* edit VERSION for next version
-* `git add VERSION core/pom.xml lib/pom.xml  pom.xml shaded/pom.xml`
-* `git commit -m "Update for next development cycle"`
-* Add news item to www.jruby.org page 
+  </details>
+
+* D. Sanity tests
+  * Simple rails app with migration(s)
+  * unpack bin dist and make sure it works
+    * look for unwanted files
+    * look for it being too big
+  * unpack src dist and compile it
+  * Verify windows installers
+  * Does jruby-complete work with rubygems (especially on windows)
+
+* E. Release Notes and Web site prep (jruby.github.io)
+  * Run `rake bundle exec rake update_for_version`. This will:
+  <details><summary>what script does</summary>
+
     * edit _config.yml
     * edit downloads.html
-    * add files/downloads/9.3.3.0/index.html
-    * edit files/downloads/index.html to add new release
-    * add _posts/2013-12-06-jruby-1-7-9.markdown
-    * JRUBY_VERSION=1.7.9 rake issues to get issues list
-    * ```rake server``` and check all links 
-* push website
-* add release to github
-  * use markdown from website
-  * attach binaries
-    * jruby-bin-9.3.2.0.tar.gz
-    * jruby-bin-9.3.2.0.zip
-    * jruby-src-9.3.2.0.tar.gz
-    * jruby-src-9.3.2.0.zip
-    * jruby_windows_9_3_2_0.exe
-    * jruby_windows_x64_9_3_2_0.exe
 
-* Send emails to ruby-talk@ruby-lang.org, jruby@ruby-lang.org
-* tweet, toot, facebook, linkedin, reddit
-* close milestone on GH and open new milestone for next release
-* If latest highest support level release (new point releases of older JRubys should not cause these to update):
-  * /msg chanserv OP #jruby <nick>
-  * /msg chanserv TOPIC #jruby Get 9.1.18.0! http://jruby.org/ | http://wiki.jruby.org | http://logs.jruby.org/jruby/ | http://bugs.jruby.org | Paste at http://gist.github.com
+    * add _posts/2013-12-06-jruby-1-7-9.markdown
+  </details>
+
+    * add files/downloads/9.3.3.0/index.html (note: will be added to update_for_version soon)
+    * edit files/downloads/index.html to add new release (node: will be added to update_for_version soon)
+    * Add text to newly generated _post to highlight interesting fixes/features
+    * ```bundle exec rake server``` and check all links 
+
+* F. Publish
+  * F.A Finalize Bits
+    * `gem push "jruby-jars-${JRUBY_VERSION}.gem"`
+    * close and release snapshot repo on sonatype (https://oss.sonatype.org - snapshot repos)
+    * push website (once maven has propagated fully and we can see our artifacts)
+    * add release to github
+      * use markdown from website posting
+        * attach binaries: jruby-bin-9.3.2.0.tar.gz, jruby-bin-9.3.2.0.zip. jruby-src-9.3.2.0.tar.gz, jruby-src-9.3.2.0.zip. jruby_windows_9_3_2_0.exe, jruby_windows_x64_9_3_2_0.exe
+  * F.B Update to next development cycle
+    * `git tag $JRUBY_VERSION`
+    * `git push origin $JRUBY_VERSION` to propagate tag once release artifacts are out
+    * edit VERSION for next version
+    * `mvn` to generate new pom files
+    * `git add VERSION core/pom.xml lib/pom.xml  pom.xml shaded/pom.xml`
+    * `git commit -m "Update for next development cycle"`
+    * close milestone on GH and open new milestone for next release
+
+* G. Notifications
+ * Send emails to ruby-talk@ruby-lang.org, jruby@ruby-lang.org and release stakeholders (bcc to not share email address)
+ * tweet, toot, facebook, linkedin, reddit
+ * If latest highest support level release (new point releases of older JRubys should not cause these to update):
+   * /msg chanserv OP #jruby <nick>
+   * /msg chanserv TOPIC #jruby Get 9.4.12.0! http://jruby.org/ | http://wiki.jruby.org | http://logs.jruby.org/jruby/ | http://bugs.jruby.org | Paste at http://gist.github.com
   * Update room info for https://app.element.io/#/room/#jruby:matrix.org
-* Send out to all known packagers [[JRubyDistributions]]
+ * Send out to all known packagers [[JRubyDistributions]]
    * Change URLs to have SHA256 after file url#SHA256
-* Update all Ruby installers and Docker
+ * Update all Ruby installers and Docker
    * Send PR to https://github.com/rvm/rvm with PR like: https://github.com/rvm/rvm/pull/5145
       * Update config/db, config/known, config/known_strings, config/md5 and config/sha512
       * Push PR and add entry to CHANGELOG
