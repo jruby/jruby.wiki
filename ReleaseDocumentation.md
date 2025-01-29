@@ -60,26 +60,27 @@ JRuby release preparation
     * close milestone on GH and open new milestone for next release
 
 * G. Notifications
- * Send emails to ruby-talk@ruby-lang.org, jruby@ruby-lang.org and release stakeholders (bcc to not share email address)
- * tweet, toot, facebook, linkedin, reddit
- * If latest highest support level release (new point releases of older JRubys should not cause these to update):
-   * /msg chanserv OP #jruby <nick>
-   * /msg chanserv TOPIC #jruby Get 9.4.12.0! http://jruby.org/ | http://wiki.jruby.org | http://logs.jruby.org/jruby/ | http://bugs.jruby.org | Paste at http://gist.github.com
-  * Update room info for https://app.element.io/#/room/#jruby:matrix.org
- * Send out to all known packagers [[JRubyDistributions]]
-   * Change URLs to have SHA256 after file url#SHA256
- * Update all Ruby installers and Docker
-   * Send PR to https://github.com/rvm/rvm with PR like: https://github.com/rvm/rvm/pull/5145
+  * Send emails to ruby-talk@ruby-lang.org, jruby@ruby-lang.org and release stakeholders (bcc to not share email address)
+  * tweet, toot, facebook, linkedin, reddit
+  * If latest highest support level release (new point releases of older JRubys should not cause these to update):
+    * /msg chanserv OP #jruby <nick>
+    * /msg chanserv TOPIC #jruby Get 9.4.12.0! http://jruby.org/ | http://wiki.jruby.org | http://logs.jruby.org/jruby/ | http://bugs.jruby.org | Paste at http://gist.github.com
+   * Update room info for https://app.element.io/#/room/#jruby:matrix.org
+  * Send out to all known packagers [[JRubyDistributions]]
+    * Change URLs to have SHA256 after file url#SHA256
+  * Update all Ruby installers and Docker
+    * Send PR to https://github.com/rvm/rvm with PR like: https://github.com/rvm/rvm/pull/5145
       * Update config/db, config/known, config/known_strings, config/md5 and config/sha512
       * Push PR and add entry to CHANGELOG
-   * Send PR to https://github.com/sstephenson/ruby-build with PR like: https://github.com/olleolleolle/ruby-build/commit/3b14690ddec4f90cbc264c54af16d617f845c94a
+    * Send PR to https://github.com/sstephenson/ruby-build with PR like: https://github.com/olleolleolle/ruby-build/commit/3b14690ddec4f90cbc264c54af16d617f845c94a
       * Run `script/update_jruby <version> share` and submit PR
-   * Send PR to https://github.com/postmodern/ruby-versions with file checksums and version numbers as detailed here: https://github.com/postmodern/ruby-versions/blob/master/CONTRIBUTING.md
+    * Send PR to https://github.com/postmodern/ruby-versions with file checksums and version numbers as detailed here: https://github.com/postmodern/ruby-versions/blob/master/CONTRIBUTING.md
       * Run `update.sh jruby <version>` and submit PR
-   * Update official Docker images
-     * Update jruby/docker-jruby using the update.sh script, which will produce a diff like this: https://github.com/jruby/docker-jruby/commit/c35ff88ae9943d120c0707c68caa37611cf7093b
-       * Update the 9.3/VERSION or 9.4/VERSION and run the update.sh script
-     * Send PR to https://github.com/docker-library/official-images updating the `library/jruby` file like this PR: https://github.com/docker-library/official-images/pull/9318
-     * See https://github.com/jruby/jruby/issues/5598#issuecomment-748281323 for a description of the process.
-   * Update jbang catalog at https://github.com/jruby/jbang-catalog
+    * Update official Docker images
+      * Update jruby/docker-jruby using the update.sh script, which will produce a diff like this: https://github.com/jruby/docker-jruby/commit/c35ff88ae9943d120c0707c68caa37611cf7093b
+      * Update the 9.3/VERSION or 9.4/VERSION and run the update.sh script
+    * Send PR to https://github.com/docker-library/official-images updating the `library/jruby` file like this PR: https://github.com/docker-library/official-images/pull/9318
+      * See https://github.com/jruby/jruby/issues/5598#issuecomment-748281323 for a description of the process.
+    * Update jbang catalog at https://github.com/jruby/jbang-catalog
+
 * Inform support customers of new release (@headius)
