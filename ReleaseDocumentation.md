@@ -6,7 +6,7 @@ JRuby release preparation
   * Make sure there are no untargetted closed issues or PRs
   * Move remaining open issues for the current issues to future release milestones
 * B. specify version for release: `export JRUBY_VERSION=9.4.12.0`
-* C. Runy tool/release.sh to push bits (same as the following steps):
+* C. Run tool/release.sh to push bits (same as the following steps):
   <details><summary>what script does</summary>
   * `echo $JRUBY_VERSION > VERSION`
   * `mvn`
