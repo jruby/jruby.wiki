@@ -1,19 +1,13 @@
 JRuby release preparation
 =========================
 
-* Make sure a release has no blockers (tests in later steps are good at shagging issues out)
-* Sanity tests (can be done after mvn deploy step but you might be forcing some tags if not ready)
-    * Simple rails app with migration(s)
-    * unpack bin dist and make sure it works
-       * look for unwanted files
-       * look for it being too big
-    * unpack src dist and compile it
-    * Verify windows installers
-    * Does jruby-complete work with rubygems (especially on windows)
-    * email good env testers (Ben, Terrence)
+* Pre-prep
+  * Make sure a release has no blockers (tests in later steps are good at shagging issues out)
+  * Make sure there are no untargetted closed issues or PRs
+  * Move remaining open issues for the current issues to future release milestones
 * `export JRUBY_VERSION=9.4.3.0`
 * run tool/release.sh to do the following steps:
-<details>
+  <details><summary>what script does</summary>
   * `echo $JRUBY_VERSION > VERSION`
   * `mvn`
   * `git add VERSION core/pom.xml lib/pom.xml  pom.xml shaded/pom.xml`
@@ -23,7 +17,14 @@ JRuby release preparation
   * `jrake post_process_artifacts` (puts s3 stuff in release subdir)
   * push to s3
 </details>
-
+* Sanity tests (can be done after mvn deploy step but you might be forcing some tags if not ready)
+    * Simple rails app with migration(s)
+    * unpack bin dist and make sure it works
+       * look for unwanted files
+       * look for it being too big
+    * unpack src dist and compile it
+    * Verify windows installers
+    * Does jruby-complete work with rubygems (especially on windows)
 * `gem push "jruby-jars-${JRUBY_VERSION}.gem"`
 * close and release snapshot repo on sonatype (https://oss.sonatype.org - snapshot repos)
 * (broken currently) `jruby -S applet:dist`
