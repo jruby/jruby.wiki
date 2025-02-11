@@ -33,12 +33,11 @@ JRuby release preparation
 
     * edit _config.yml
     * edit downloads.html
-
     * add _posts/2013-12-06-jruby-1-7-9.markdown
+    * add files/downloads/9.3.3.0/index.html
+    * edit files/downloads/index.html to add new release
   </details>
 
-    * add files/downloads/9.3.3.0/index.html (note: will be added to update_for_version soon)
-    * edit files/downloads/index.html to add new release (node: will be added to update_for_version soon)
     * Add text to newly generated _post to highlight interesting fixes/features
     * ```bundle exec rake server``` and check all links 
 
