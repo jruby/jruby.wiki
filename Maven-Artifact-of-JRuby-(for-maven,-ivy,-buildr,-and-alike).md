@@ -1,72 +1,61 @@
-adding the jruby-core artifact to your project
+JRuby publishes several artifacts to Maven:
+
+* [jruby-dist](https://central.sonatype.com/artifact/org.jruby/jruby-dist) - the full distribution of JRuby for command-line use.
+* [jruby-base](https://central.sonatype.com/artifact/org.jruby/jruby-base) - the minimal JRuby jar with all dependencies external.
+* [jruby-core](https://central.sonatype.com/artifact/org.jruby/jruby-core) - JRuby and all Java dependencies in a single jar (deprecated).
+* [jruby-stdlib](https://central.sonatype.com/artifact/org.jruby/jruby-stdlib) - the JRuby standard library bundled into a single jar.
+* [jruby-complete](https://central.sonatype.com/artifact/org.jruby/jruby-complete) - a single-jar distribution of JRuby, combining JRuby, all Java dependencies, and the standard library.
+
+We also publish the [jruby-jars](https://rubygems.org/gems/jruby-jars) gem containing -core and -stdlib, for use from Ruby applications.
+
+Use this JRuby tag in examples below to get the latest release: ![GitHub tag (latest by date)](https://img.shields.io/github/v/tag/jruby/jruby)
+
+Adding the jruby-base artifact to your project
 
     <project>
     ...
       <dependencies>
         <dependency>
           <groupId>org.jruby</groupId>
-          <artifactId>jruby</artifactId>
-          <version>9.1.13.0</version>
-          <type>pom</type>
+          <artifactId>jruby-base</artifactId>
+          <version>[jruby release version]</version>
         </dependency>
     ...
     </project>
 
-for any other build system please see [search.maven.org](http://search.maven.org/#artifactdetails%7Corg.jruby%7Cjruby%7C1.7.11%7Cjar) for the correct declaration. there is actually also a org.jruby:jruby:jar which is empty, i.e. it is enough to include the pom artifact.
+For any other build system please see [search.maven.org](http://search.maven.org/#artifactdetails%7Corg.jruby%7Cjruby-base%7C9.4.12.0%7Cjar) for the correct declaration. there is actually also a org.jruby:jruby:jar which is empty, i.e. it is enough to include the pom artifact.
 
-**NOTE:** it is possible to overwrite a dependency used by maven. for example joda-time or snakeyaml but in general older versions might break jruby !!!
+## Using snapshot builds of JRuby ##
 
-        <dependency>
-          <groupId>joda-time</groupId>
-          <artifactId>joda-time</artifactId>
-          <version>2.4</version>
-        </dependency>
+Snapshot builds of the Maven artifacts above are published nightly to the Sonatype Maven Snapshots repository. To use our snapshots, specify `https://oss.sonatype.org/content/repositories/snapshots/` as the Maven repository and use the `-SNAPSHOT` version of the next release (usually, add one to the x.x.y component of our version string).
 
-but on the otherside it can happen that another artifact pulls in an older version of joda-time, snakeyaml, etc and then you need to pick a working version manually as shown above.
+All published Maven snapshot artifacts can be browsed on the [Sonatype Nexus for OSS](https://oss.sonatype.org/#view-repositories;snapshots~browsestorage), or via the Maven XML output provided by the snapshot server: https://oss.sonatype.org/service/local/repositories/snapshots/content/org/jruby/
 
-to verify your new setup have a look at complete dependency tree
-   
-       mvn dependency:tree -Dverbose
+We attach snapshot builds of the `jruby-jars` gem to our [nightly builds](https://github.com/jruby/jruby/actions/workflows/nightly-snapshot-publish.yml).
 
-the verbose option tells you more where and how version conflicts get resolved with maven.
+Specifying a snapshot repository:
 
-## conflict with ASM version jruby depends on ##
+```
+<repositories>
+  <repository>
+    <id>jruby-snapshots</id>
+    <url>https://oss.sonatype.org/content/repositories/snapshots/</url>
+    <releases>
+      <enabled>false</enabled>
+    </releases>
+    <snapshots>
+      <enabled>true</enabled>
+    </snapshots>
+  </repository>
+</repositories>
+```
 
-it is possible that the version resolution will pick the wrong version of org.ow2.asm then you can use the artifact org.jruby:jruby-noasm instead.
+Now you can specify snapshot versions of any JRuby artifact:
 
-        <dependency>
-          <groupId>org.jruby</groupId>
-          <artifactId>jruby-noasm</artifactId>
-          <version>9.1.13.0</version>
-          <type>pom</type>
-        </dependency>
-
-this one has a few artifacts embedded and relocated the package of org.ow2.asm to org.jruby.org.ow2.asm avoiding any conflict with another asm version.
-
-## using snapshot version of jruby ##
-
-there is maven repository [ci.jruby.org/snapshots](http://ci.jruby.org/snapshots) which offers the latest snapshots of current and previous release lines for JRuby. for this you need to add the snapshot repo to your pom.xml (or settings.xml).
-
-TODO ivy and friends
-
-     <repositories>
-       <repository>
-         <id>jruby-snapshots</id>
-         <url>http://ci.jruby.org/snapshots/current/</url>
-         <releases>
-           <enabled>false</enabled>
-         </releases>
-         <snapshots>
-           <enabled>true</enabled>
-         </snapshots>
-       </repository>
-     </repositories>
-
-now you can use like this:
-
-        <dependency>
-          <groupId>org.jruby</groupId>
-          <artifactId>jruby</artifactId>
-          <version>9.2.0.0-SNAPSHOT</version>
-          <type>pom</type>
-        </dependency>
+```
+<dependency>
+  <groupId>org.jruby</groupId>
+  <artifactId>jruby-base</artifactId>
+  <version>[next jruby version]-SNAPSHOT</version>
+</dependency>
+```
