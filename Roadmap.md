@@ -1,4 +1,4 @@
-# JRuby 10
+# Supported versions
 
 JRuby 10 is the current major version of JRuby. It is compatible with Ruby 3.4 and requires Java 21 or higher.
 
