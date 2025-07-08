@@ -10,7 +10,7 @@ We recommend all users upgrade to JRuby 10. Most work on new features, optimizat
 
 JRuby 9.4 is in maintenance mode and will receive security fixes and select bug fixes at least through April 2026.
 
-## Recent but unsupported versions
+# Recent but unsupported versions
 
 * [JRuby 9.3](https://www.jruby.org/2023/11/02/jruby-9-3-13-0) Ruby 2.6 compatible, EOL.
 
