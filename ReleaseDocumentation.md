@@ -74,7 +74,9 @@ JRuby release preparation
     * Send PR to https://github.com/sstephenson/ruby-build with PR like: https://github.com/olleolleolle/ruby-build/commit/3b14690ddec4f90cbc264c54af16d617f845c94a
       * Run `script/update_jruby <version> share` and submit PR
     * Send PR to https://github.com/postmodern/ruby-versions with file checksums and version numbers as detailed here: https://github.com/postmodern/ruby-versions/blob/master/CONTRIBUTING.md
-      * Run `update.sh jruby <version>` and submit PR
+      * Run `update.sh jruby <version>`
+      * Update stable.txt
+      * submit PR
     * Update official Docker images
       * Update jruby/docker-jruby using the update.sh script, which will produce a diff like this: https://github.com/jruby/docker-jruby/commit/c35ff88ae9943d120c0707c68caa37611cf7093b
       * Update the 9.3/VERSION or 9.4/VERSION and run the update.sh script
