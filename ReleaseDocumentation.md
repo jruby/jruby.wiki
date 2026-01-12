@@ -58,15 +58,6 @@ JRuby release preparation
     * `git commit -m "Update for next development cycle"`
     * close milestone on GH and open new milestone for next release
 
-* G. Notifications
-  * Send emails to ruby-talk@ruby-lang.org, jruby@ruby-lang.org and release stakeholders (bcc to not share email address)
-  * tweet, toot, facebook, linkedin, reddit
-  * If latest highest support level release (new point releases of older JRubys should not cause these to update):
-    * /msg chanserv OP #jruby <nick>
-    * /msg chanserv TOPIC #jruby Get 9.4.12.0! http://jruby.org/ | http://wiki.jruby.org | http://logs.jruby.org/jruby/ | http://bugs.jruby.org | Paste at http://gist.github.com
-   * Update room info for https://app.element.io/#/room/#jruby:matrix.org
-  * Send out to all known packagers [[JRubyDistributions]]
-    * Change URLs to have SHA256 after file url#SHA256
   * Update all Ruby installers and Docker
     * Send PR to https://github.com/rvm/rvm with PR like: https://github.com/rvm/rvm/pull/5145
       * Update config/db, config/known, config/known_strings, config/md5 and config/sha512
@@ -84,5 +75,15 @@ JRuby release preparation
     * Send PR to https://github.com/docker-library/official-images updating the `library/jruby` file like this PR: https://github.com/docker-library/official-images/pull/9318
       * See https://github.com/jruby/jruby/issues/5598#issuecomment-748281323 for a description of the process.
     * Update jbang catalog at https://github.com/jruby/jbang-catalog
+    * Publish release via ruby-build and setup-ruby process documented here: https://github.com/ruby/setup-ruby/pull/848#issuecomment-3728626978
 
-* Inform support customers of new release (@headius)
+* G. Notifications
+  * Send emails to ruby-talk@ruby-lang.org, jruby@ruby-lang.org and release stakeholders (bcc to not share email address)
+  * tweet, toot, facebook, linkedin, reddit
+  * If latest highest support level release (new point releases of older JRubys should not cause these to update):
+    * /msg chanserv OP #jruby <nick>
+    * /msg chanserv TOPIC #jruby Get 9.4.12.0! http://jruby.org/ | http://wiki.jruby.org | http://logs.jruby.org/jruby/ | http://bugs.jruby.org | Paste at http://gist.github.com
+   * Update room info for https://app.element.io/#/room/#jruby:matrix.org
+  * Send out to all known packagers [[JRubyDistributions]]
+    * Change URLs to have SHA256 after file url#SHA256
+  * Inform support customers of new release (@headius)
