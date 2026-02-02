@@ -10,7 +10,7 @@ JRuby release preparation
   <details><summary>what script does</summary>
   * `echo $JRUBY_VERSION > VERSION`
   * `mvn`
-  * `git add VERSION core/pom.xml lib/pom.xml  pom.xml shaded/pom.xml`
+  * `git add VERSION bin/.jruby.release core/pom.xml lib/pom.xml pom.xml shaded/pom.xml`
   * `git commit -m "Version $JRUBY_VERSION updated for release"`
   * `cd .. && rm -rf release && git clone jruby release && cd release`
   * `mvn clean deploy -Psonatype-oss-release -Prelease`
