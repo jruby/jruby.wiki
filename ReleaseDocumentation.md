@@ -54,7 +54,7 @@ JRuby release preparation
     * `git push origin $JRUBY_VERSION` to propagate tag once release artifacts are out
     * edit VERSION for next version
     * `mvn` to generate new pom files
-    * `git add VERSION core/pom.xml lib/pom.xml  pom.xml shaded/pom.xml`
+    * `git add VERSION core/pom.xml lib/pom.xml  pom.xml shaded/pom.xml bin/.jruby.release`
     * `git commit -m "Update for next development cycle"`
     * close milestone on GH and open new milestone for next release
 
