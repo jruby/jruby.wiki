@@ -66,7 +66,7 @@ JRuby release preparation
       * Run `script/update_jruby <version> share` and submit PR
     * Send PR to https://github.com/postmodern/ruby-versions with file checksums and version numbers as detailed here: https://github.com/postmodern/ruby-versions/blob/master/CONTRIBUTING.md
       * Run `update.sh jruby <version>`
-      * Update stable.txt
+      * Update jruby/stable.txt
       * submit PR
     * Update official Docker images
       * Update release VERSION file
