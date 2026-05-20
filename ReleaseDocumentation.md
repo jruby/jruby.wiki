@@ -1,6 +1,16 @@
 JRuby release preparation
 =========================
 
+* AA. Software setup
+  * Install maven
+  * Install Java
+  * Install install4j9
+  <details><summary>Notes</summary>
+   * Retrieve from https://www.ej-technologies.com/install4j/download9
+   * Install it
+   * I believe there is license key prompt
+   * Resulting config is in (~/.config/install4j/v9/config.xml).
+  </details>
 * A. Pre-prep
   * Make sure a release has no blockers (tests in later steps are good at shagging issues out)
   * Make sure there are no untargetted closed issues or PRs
