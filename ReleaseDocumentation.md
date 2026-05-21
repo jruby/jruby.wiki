@@ -20,22 +20,24 @@ JRuby release preparation
 * B. specify version for release: `export JRUBY_VERSION=9.4.12.0`
 * C. Run tool/release.sh to push bits (same as the following steps):
   <details><summary>what script does</summary>
-  * `echo $JRUBY_VERSION > VERSION`
-  * `mvn`
-  * `git add VERSION bin/.jruby.release core/pom.xml lib/pom.xml pom.xml shaded/pom.xml`
-  * `git commit -m "Version $JRUBY_VERSION updated for release"`
-  * `cd .. && rm -rf release && git clone jruby release && cd release`
-  * `mvn clean deploy -Psonatype-oss-release -Prelease`
-  * `jrake post_process_artifacts` (puts s3 stuff in release subdir)
-  * push to s3
+    <ul>
+      <li><pre>echo $JRUBY_VERSION > VERSION</pre></li>
+      <li><pre>mvn</pre></li>
+      <li><pre>git add VERSION bin/.jruby.release core/pom.xml lib/pom.xml pom.xml shaded/pom.xml</pre></li>
+      <li><pre>git commit -m "Version $JRUBY_VERSION updated for release"</pre></li>
+      <li><pre>cd .. && rm -rf release && git clone jruby release && cd release</pre></li>
+      <li><pre>mvn clean deploy -Psonatype-oss-release -Prelease</pre></li>
+      <li><pre>jrake post_process_artifacts # (puts s3 stuff in release subdir)</pre></li>
+      <li>push to s3</li>
+    </ul>
   </details>
 
 * D. Sanity tests
-  * Simple rails app with migration(s)
   * unpack bin dist and make sure it works
+    * Simple rails app with migration(s) (now done in CI: https://github.com/jruby/jruby/pull/9453)
     * look for unwanted files
-    * look for it being too big
-  * unpack src dist and compile it
+    * look for it being too big (done by [check_versions.sh](https://github.com/jruby/jruby/blob/master/test/check_versions.sh) script)
+  * unpack src dist and compile it (now done in CI: https://github.com/jruby/jruby/pull/9453)
   * Verify windows installers
   * Does jruby-complete work with rubygems (especially on windows)
 
