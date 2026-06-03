@@ -38,7 +38,7 @@ JRuby release preparation
     * look for unwanted files
     * look for it being too big (done by [check_versions.sh](https://github.com/jruby/jruby/blob/master/test/check_versions.sh) script)
   * unpack src dist and compile it (now done in CI: https://github.com/jruby/jruby/pull/9453)
-  * Verify windows installers (partially done in CI (only verifies installer completes): https://github.com/jruby/jruby/pull/9454)
+  * Verify windows installers (now done in CI: https://github.com/jruby/jruby/pull/9454)
   * Does jruby-complete work with rubygems (especially on windows) (now done in CI: https://github.com/jruby/jruby/pull/9453)
 
 * E. Release Notes and Web site prep (jruby.github.io)
