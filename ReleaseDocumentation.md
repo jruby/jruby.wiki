@@ -65,7 +65,7 @@ JRuby release preparation
         * attach binaries: jruby-bin-9.3.2.0.tar.gz, jruby-bin-9.3.2.0.zip. jruby-src-9.3.2.0.tar.gz, jruby-src-9.3.2.0.zip. jruby_windows_9_3_2_0.exe, jruby_windows_x64_9_3_2_0.exe
   * F.B Update to next development cycle
     * `git tag $JRUBY_VERSION`
-    * `git push origin $JRUBY_VERSION` to propagate tag once release artifacts are out
+    * `git push origin $JRUBY_VERSION` to propagate tag once release artifacts are out (gem, maven, and S3)
     * edit VERSION for next version
     * `mvn` to generate new pom files
     * `git add VERSION core/pom.xml lib/pom.xml  pom.xml shaded/pom.xml bin/.jruby.release`
