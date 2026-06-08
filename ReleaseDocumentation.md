@@ -29,8 +29,7 @@ JRuby release preparation
       <li><pre>git commit -m "Version $JRUBY_VERSION updated for release"</pre></li>
       <li><pre>cd .. && rm -rf release && git clone jruby release && cd release</pre></li>
       <li><pre>mvn clean deploy -Psonatype-oss-release -Prelease</pre></li>
-      <li><pre>jrake post_process_artifacts # (puts s3 stuff in release subdir)</pre></li>
-      <li>push to s3 (no longer done)</li>
+      <li><pre>jrake post_process_artifacts # final prep of release artifacts including installer</pre></li>
     </ul>
   </details>
 
