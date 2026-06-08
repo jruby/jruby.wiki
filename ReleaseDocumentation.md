@@ -72,7 +72,15 @@ JRuby release preparation
     * close milestone on GH and open new milestone for next release
   * F.C add release to github
     * use markdown from website posting
-    * attach binaries: jruby-bin-9.3.2.0.tar.gz, jruby-bin-9.3.2.0.zip. jruby-src-9.3.2.0.tar.gz, jruby-src-9.3.2.0.zip. jruby_windows_9_3_2_0.exe, jruby_windows_x64_9_3_2_0.exe
+    * attach binaries
+      * jruby-bin-9.3.2.0.tar.gz
+      * jruby-bin-9.3.2.0.zip
+      * jruby-src-9.3.2.0.tar.gz
+      * jruby-src-9.3.2.0.zip
+      * jruby_windows_9_3_2_0.exe
+      * jruby_windows_x64_9_3_2_0.exe
+      * jruby-jars-9.3.2.0.gem
+      * jruby-complete-9.3.2.0.jar
 
   * F.D Update all Ruby installers and Docker
     * Send PR to https://github.com/rvm/rvm with PR like: https://github.com/rvm/rvm/pull/5145
