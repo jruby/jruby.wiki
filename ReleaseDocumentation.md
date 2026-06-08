@@ -62,9 +62,6 @@ JRuby release preparation
     * `gem push "../release/release/jruby-jars-${JRUBY_VERSION}.gem"`
     * Deploy release bundle on sonatype (https://central.sonatype.com/publishing)
     * push website (once maven has propagated fully and we can see our artifacts)
-    * add release to github
-      * use markdown from website posting
-        * attach binaries: jruby-bin-9.3.2.0.tar.gz, jruby-bin-9.3.2.0.zip. jruby-src-9.3.2.0.tar.gz, jruby-src-9.3.2.0.zip. jruby_windows_9_3_2_0.exe, jruby_windows_x64_9_3_2_0.exe
   * F.B Update to next development cycle
     * `git tag $JRUBY_VERSION`
     * `git push origin $JRUBY_VERSION` to propagate tag once release artifacts are out (gem, maven, and S3)
@@ -73,8 +70,11 @@ JRuby release preparation
     * `git add VERSION core/pom.xml lib/pom.xml  pom.xml shaded/pom.xml bin/.jruby.release`
     * `git commit -m "Update for next development cycle"`
     * close milestone on GH and open new milestone for next release
+  * F.C add release to github
+    * use markdown from website posting
+    * attach binaries: jruby-bin-9.3.2.0.tar.gz, jruby-bin-9.3.2.0.zip. jruby-src-9.3.2.0.tar.gz, jruby-src-9.3.2.0.zip. jruby_windows_9_3_2_0.exe, jruby_windows_x64_9_3_2_0.exe
 
-  * Update all Ruby installers and Docker
+  * F.D Update all Ruby installers and Docker
     * Send PR to https://github.com/rvm/rvm with PR like: https://github.com/rvm/rvm/pull/5145
       * Update config/db, config/known, config/known_strings, config/md5 and config/sha512
       * Push PR and add entry to CHANGELOG
