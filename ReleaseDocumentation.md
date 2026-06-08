@@ -59,8 +59,8 @@ JRuby release preparation
 
 * F. Publish
   * F.A Finalize Bits
-    * `gem push "jruby-jars-${JRUBY_VERSION}.gem"`
-    * close and release snapshot repo on sonatype (https://central.sonatype.org - snapshot repos)
+    * `gem push "../release/release/jruby-jars-${JRUBY_VERSION}.gem"`
+    * Deploy release bundle on sonatype (https://central.sonatype.com/publishing)
     * push website (once maven has propagated fully and we can see our artifacts)
     * add release to github
       * use markdown from website posting
