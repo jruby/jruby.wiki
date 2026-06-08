@@ -88,18 +88,19 @@ JRuby release preparation
       * Push PR and add entry to CHANGELOG
     * Send PR to https://github.com/sstephenson/ruby-build with PR like: https://github.com/olleolleolle/ruby-build/commit/3b14690ddec4f90cbc264c54af16d617f845c94a
       * Run `script/update_jruby <version> share` and submit PR
+      * Once merged, this will trigger release for the `setup-ruby` GitHub Action
     * Send PR to https://github.com/postmodern/ruby-versions with file checksums and version numbers as detailed here: https://github.com/postmodern/ruby-versions/blob/master/CONTRIBUTING.md
       * Run `update.sh jruby <version>`
       * Update jruby/stable.txt
       * submit PR
     * Update official Docker images
-      * Update release VERSION file
-      * Push a new snapshot version and update dev VERSION file
+      * Update release VERSION file to release (e.g. 10.1/VERSION to 10.1.1.0)
+      * Push a new snapshot release of JRuby (`mvn deploy -Psnapshots`)
+      * Update dev VERSION file to next version (e.g. 10.1-dev/VERSION to 10.1.2.0)
       * Update Dockerfiles using the update.sh script
     * Send PR to https://github.com/docker-library/official-images updating the `library/jruby` file like this PR: https://github.com/docker-library/official-images/pull/9318
       * See https://github.com/jruby/jruby/issues/5598#issuecomment-748281323 for a description of the process.
     * Update jbang catalog at https://github.com/jruby/jbang-catalog
-    * Publish release via ruby-build and setup-ruby process documented here: https://github.com/ruby/setup-ruby/pull/848#issuecomment-3728626978
 
 * G. Notifications
   * Send emails to ruby-talk@ruby-lang.org, jruby@ruby-lang.org and release stakeholders (bcc to not share email address)
