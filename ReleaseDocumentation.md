@@ -18,6 +18,8 @@ JRuby release preparation
   * Make sure there are no untargetted closed issues or PRs
   * Move remaining open issues for the current issues to future release milestones
 * B. specify version for release: `export JRUBY_VERSION=9.4.12.0`
+* B1. set `REPO=<path to repository for release>`
+* B2. set `INSTALL4J_EXECUTABLE=<path to install4jc command`
 * C. Run tool/release.sh to push bits (same as the following steps):
   <details><summary>what script does</summary>
     <ul>
@@ -28,7 +30,7 @@ JRuby release preparation
       <li><pre>cd .. && rm -rf release && git clone jruby release && cd release</pre></li>
       <li><pre>mvn clean deploy -Psonatype-oss-release -Prelease</pre></li>
       <li><pre>jrake post_process_artifacts # (puts s3 stuff in release subdir)</pre></li>
-      <li>push to s3</li>
+      <li>push to s3 (no longer done)</li>
     </ul>
   </details>
 
