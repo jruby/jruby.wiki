@@ -65,7 +65,7 @@ JRuby release preparation
   * F.B Update to next development cycle
     * `git tag $JRUBY_VERSION`
     * `git push origin $JRUBY_VERSION` to propagate tag once release artifacts are out (gem, maven)
-    * edit VERSION for next version
+    * edit VERSION for next version (with -SNAPSHOT)
     * `mvn` to generate new pom files
     * `git add VERSION core/pom.xml lib/pom.xml  pom.xml shaded/pom.xml bin/.jruby.release`
     * `git commit -m "Update for next development cycle"`
