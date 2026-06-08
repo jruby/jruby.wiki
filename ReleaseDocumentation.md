@@ -68,7 +68,7 @@ JRuby release preparation
     * edit VERSION for next version (with -SNAPSHOT)
     * `mvn` to generate new pom files
     * `git add VERSION core/pom.xml lib/pom.xml  pom.xml shaded/pom.xml bin/.jruby.release`
-    * `git commit -m "Update for next development cycle"`
+    * `git commit -m "Update for next development cycle"` and `git push`
     * close milestone on GH and open new milestone for next release
   * F.C add release to github
     * use markdown from website posting
