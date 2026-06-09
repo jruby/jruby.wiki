@@ -44,7 +44,7 @@ JRuby release preparation
 
 * E. Release Notes and Web site prep (jruby.github.io)
   * Run from jruby.org site repo (git@github.com:jruby/jruby.github.io.git) with CRuby 3.4 for Jekyll dependencies
-  * Run `bundle exec rake update_for_version` (with env JRUBY_VERSION set). This will:
+  * Run `bundle exec rake update_for_version` (with the same JRuby being released and env JRUBY_VERSION set). This will:
   <details><summary>what script does</summary>
 
     * edit _config.yml
