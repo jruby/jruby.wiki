@@ -43,8 +43,8 @@ JRuby release preparation
   * Does jruby-complete work with rubygems (especially on windows) (now done in CI: https://github.com/jruby/jruby/pull/9453)
 
 * E. Release Notes and Web site prep (jruby.github.io)
-  * Run from jruby.org site repo (git@github.com:jruby/jruby.github.io.git) with the **same JRuby as you are releasing**.
-  * Run `bundle exec rake update_for_version` (with the **same JRuby being released** and env JRUBY_VERSION set). This will:
+  * Run from jruby.org site repo (git@github.com:jruby/jruby.github.io.git) with the *same level of CRuby as the JRuby you are releasing*.
+  * Run `bundle exec rake update_for_version` (with the env JRUBY_VERSION still set). This will:
   <details><summary>what script does</summary>
 
     * edit _config.yml
