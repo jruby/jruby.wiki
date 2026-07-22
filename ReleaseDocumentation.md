@@ -17,9 +17,11 @@ JRuby release preparation
   * Make sure a release has no blockers (tests in later steps are good at shagging issues out)
   * Make sure there are no untargetted closed issues or PRs
   * Move remaining open issues for the current issues to future release milestones
-* B. specify version for release: `export JRUBY_VERSION=9.4.12.0`
-* B1. set `REPO=<path to repository for release>`
-* B2. set `INSTALL4J_EXECUTABLE=<path to install4jc command`
+* B. Set up environment
+  * switch to JDK 21 for JRuby 10.x, JDK 8 for JRuby 9.x
+  * specify version for release: `export JRUBY_VERSION=9.4.12.0`
+  * set `REPO=<path to repository for release>`
+  * set `INSTALL4J_EXECUTABLE=<path to install4jc command`
 * C. Run tool/release.sh to push bits (same as the following steps):
   <details><summary>what script does</summary>
     <ul>
