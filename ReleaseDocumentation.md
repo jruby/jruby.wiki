@@ -58,6 +58,8 @@ JRuby release preparation
   </details>
 
     * Add text to newly generated _post to highlight interesting fixes/features
+      * Notable changes, especially stdlib updates, Java integration changes, security issues
+      * External contributors in alphabetical order by GitHub account name
     * Using CRuby run ```bundle exec rake server``` and check all links 
 
 * F. Publish
