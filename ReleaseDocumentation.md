@@ -35,7 +35,7 @@ JRuby release preparation
     </ul>
   </details>
 
-* D. Sanity tests
+* D. Sanity tests (now all done in CI with every push; repeating here is optional)
   * unpack bin dist and make sure it works
     * Simple rails app with migration(s) (now done in CI: https://github.com/jruby/jruby/pull/9453)
     * look for unwanted files
