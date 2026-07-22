@@ -19,6 +19,7 @@ JRuby release preparation
   * Move remaining open issues for the current issues to future release milestones
 * B. Set up environment
   * switch to JDK 21 for JRuby 10.x, JDK 8 for JRuby 9.x
+  * ensure current jruby/bin is in PATH
   * specify version for release: `export JRUBY_VERSION=9.4.12.0`
   * set `REPO=<path to repository for release>`
   * set `INSTALL4J_EXECUTABLE=<path to install4jc command`
