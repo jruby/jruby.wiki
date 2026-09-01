@@ -110,7 +110,7 @@ JRuby release preparation
 
 * G. Notifications
   * Send emails to ruby-talk@ruby-lang.org, jruby@ruby-lang.org and release stakeholders (bcc to not share email address)
-  * tweet, toot, facebook, linkedin, reddit
+  * tweet, toot, facebook, linkedin, reddit, #jruby on Ruby Central Slack, JRuby Discord, JRuby Matrix
   * If latest highest support level release (new point releases of older JRubys should not cause these to update):
     * /msg chanserv OP #jruby <nick>
     * /msg chanserv TOPIC #jruby Get 9.4.12.0! http://jruby.org/ | http://wiki.jruby.org | http://logs.jruby.org/jruby/ | http://bugs.jruby.org | Paste at http://gist.github.com
