@@ -68,7 +68,7 @@ There are two options to fix this situation: bump up the code cache size; or ena
 
 The JVM flags of interest are -XX:ReservedCodeCacheSize=### where the default is 48M, and -XX:+ UseCodeCacheFlushing.
 
-The folks at Atlassian have published a good article on [code cache effects and flushing](http://blogs.atlassian.com/2012/05/codecache-is-full-compiler-has-been-disabled/).
+The folks at Atlassian have published a good article on [code cache effects and flushing](https://web.archive.org/web/20160304013923/https://blogs.atlassian.com/2012/05/codecache-is-full-compiler-has-been-disabled/)
 
 Java Virtual Machine (JVM) Settings
 -----------------------------------
