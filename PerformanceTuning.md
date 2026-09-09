@@ -181,6 +181,7 @@ JRuby 1.3.1 properties. Specify these properties by passing `-J-Dproperty=value`
        (EXPERIMENTAL, maybe dangerous) Enable fork(2) on platforms that support it.
 
 <a name="thread_pool_rt_props"/>
+
 ### Thread Pooling Runtime Properties
 JRuby 1.3.1 properties. Specify these properties by passing `-J-Dproperty=value` on the command line.
 
