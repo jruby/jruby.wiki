@@ -147,6 +147,7 @@ JRuby 1.3.1 properties. Specify these properties by passing `-J-Dproperty=value`
        Enable or disable peephole optimizations. Default is true (on).
 
 <a name="jit_rt_props"/>
+
 ### JIT Runtime Properties
 JRuby 1.3.1 properties. Specify these properties by passing `-J-Dproperty=value` on the command line.
 
