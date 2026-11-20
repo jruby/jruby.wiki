@@ -4,7 +4,7 @@ JRuby release preparation
 * AA. Software setup
   * Install maven
   * Install Java
-  * Install install4j9 
+  * Install install4j9 (12 for JRuby 10.0+, 9 for JRuby 9.4 and earlier)
       <details><summary>Notes</summary>
       <ul>
       <li>Retrieve from https://www.ej-technologies.com/install4j/download9
@@ -23,7 +23,7 @@ JRuby release preparation
   * specify version for release: `export JRUBY_VERSION=10.1.1.0`
   * specify Ruby version for this release: `export RUBY_VERSION=4.0`
   * set `REPO=<path to repository for release>`
-  * set `INSTALL4J_EXECUTABLE=<path to install4jc command`
+  * set `INSTALL4J_EXECUTABLE=<path to install4jc command` (pointing at appropriate version of Install4J)
 * C. Run tool/release.sh to push bits (same as the following steps):
   <details><summary>what script does</summary>
     <ul>
