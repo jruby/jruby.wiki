@@ -69,7 +69,6 @@ JRuby release preparation
   * F.A Finalize Bits
     * `gem push "../release/release/jruby-jars-${JRUBY_VERSION}.gem"`
     * Deploy release bundle on sonatype (https://central.sonatype.com/publishing)
-    * push website (once maven has propagated fully and we can see our artifacts)
   * F.B Update to next development cycle
     * `git tag $JRUBY_VERSION`
     * `git push origin $JRUBY_VERSION` to propagate tag once release artifacts are out (gem, maven)
@@ -111,6 +110,7 @@ JRuby release preparation
     * Update jbang catalog at https://github.com/jruby/jbang-catalog
 
 * G. Notifications
+  * push website (once maven has propagated fully and we can see our artifacts)
   * Send emails to ruby-talk@ruby-lang.org, jruby@ruby-lang.org and release stakeholders (bcc to not share email address)
   * tweet, toot, bluesky, facebook, linkedin, reddit, #jruby on Ruby Central Slack, JRuby Discord, JRuby Matrix
   * If latest highest support level release (new point releases of older JRubys should not cause these to update):
