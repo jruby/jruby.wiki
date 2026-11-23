@@ -24,6 +24,7 @@ JRuby release preparation
   * specify Ruby version for this release: `export RUBY_VERSION=4.0`
   * set `REPO=<path to repository for release>`
   * set `INSTALL4J_EXECUTABLE=<path to install4jc command` (pointing at appropriate version of Install4J)
+  * Ensure the release repo has had a full clean build with the correct JDK
 * C. Run tool/release.sh to push bits (same as the following steps):
   <details><summary>what script does</summary>
     <ul>
