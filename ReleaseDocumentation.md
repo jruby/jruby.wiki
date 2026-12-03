@@ -67,7 +67,7 @@ JRuby release preparation
 
 * F. Publish
   * F.A Finalize Bits
-    * `gem push "../release/release/jruby-jars-${JRUBY_VERSION}.gem"`
+    * `gem push "../release-jruby-${JRUBY_VERSION}/release/jruby-jars-${JRUBY_VERSION}.gem"`
     * Deploy release bundle on sonatype (https://central.sonatype.com/publishing)
   * F.B Update to next development cycle
     * `git tag $JRUBY_VERSION`
