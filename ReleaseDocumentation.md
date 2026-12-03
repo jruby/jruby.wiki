@@ -98,6 +98,7 @@ JRuby release preparation
     * Send PR to https://github.com/sstephenson/ruby-build with PR like: https://github.com/olleolleolle/ruby-build/commit/3b14690ddec4f90cbc264c54af16d617f845c94a
       * Run `script/update_jruby <version> share` and submit PR
       * Once merged, this will generate a release PR for the `ruby/setup-ruby` GitHub Action
+        * Automated PRs are created at 30-minute intervals, or can be triggered manually (with permission) at https://github.com/ruby/ruby-builder/discussions/33.
         * Merge automated PR at https://github.com/ruby/setup-ruby/pulls?q=is%3Apr+state%3Aopen
     * Send PR to https://github.com/postmodern/ruby-versions with file checksums and version numbers as detailed here: https://github.com/postmodern/ruby-versions/blob/master/CONTRIBUTING.md
       * Run `update.sh jruby <version>`
