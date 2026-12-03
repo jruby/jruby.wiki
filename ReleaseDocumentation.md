@@ -72,10 +72,12 @@ JRuby release preparation
   * F.B Update to next development cycle
     * `git tag $JRUBY_VERSION`
     * `git push origin $JRUBY_VERSION` to propagate tag once release artifacts are out (gem, maven)
-    * edit VERSION for next version (with -SNAPSHOT)
-    * `mvn` to generate new pom files
-    * `git add VERSION core/pom.xml lib/pom.xml  pom.xml shaded/pom.xml bin/.jruby.release`
-    * `git commit -m "Update for next development cycle"` and `git push`
+    * If the current branch is expected to host future versions (security branches usually do not):
+      * edit VERSION for next version (with -SNAPSHOT)
+      * `mvn` to generate new pom files
+      * `git add VERSION core/pom.xml lib/pom.xml  pom.xml shaded/pom.xml bin/.jruby.release`
+      * `git commit -m "Update for next development cycle"`
+    * `git push`
     * close milestone on GH and open new milestone for next release
   * F.C add release to github
     * use markdown from website posting
